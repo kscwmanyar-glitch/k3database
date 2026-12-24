@@ -72,7 +72,7 @@ const PEKERJA='<svg class="pekerja" viewBox="0 0 64 64" role="img" aria-label="P
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const simpanan={get:()=>{try{return localStorage.getItem('sadp2-token')}catch(e){return null}},set:t=>{try{t?localStorage.setItem('sadp2-token',t):localStorage.removeItem('sadp2-token')}catch(e){}}};
 // ===== ISI DUA BARIS INI =====
-const API_URL='TEMPEL_URL_EXEC_DI_SINI';
+const API_URL='https://script.google.com/macros/s/AKfycbwqdqPh3agWQXqRRgRf3wb2k1duFqU9rBPv0LdoALUMXIr8x4WUxqIWMHJxutx-9DI/exec';
 const CLIENT_ID='TEMPEL_CLIENT_ID_DI_SINI';
 // =============================
 let tiket='';
