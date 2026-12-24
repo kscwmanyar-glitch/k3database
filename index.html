@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DATABASE SAFETY SADP 2 MANYAR</title><meta name="theme-color" content="#0b3d2a"><script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{color-scheme:light;--bg:#f4f5f2;--card:#fff;--tx:#1b211d;--mut:#5d675f;--ln:#d9ddd6;--ac:#f5b700;--ok:#1f7a4d;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131714;--card:#1d231f;--tx:#e8ece8;--mut:#9ca79f;--ln:#333b35;--ok:#5ec48f;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131714;--card:#1d231f;--tx:#e8ece8;--mut:#9ca79f;--ln:#333b35;--ok:#5ec48f;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
+header{border-bottom:6px solid var(--ac);background:var(--card);padding:18px}
+main,header div{max-width:960px;margin:auto}
+main{padding:18px}
+h1{margin:0;font-size:1.5rem}h2,h3{margin:14px 0 6px}
+.mut{color:var(--mut)}
+.foto{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--ln);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:8px}
+input,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:9px 12px}
+input,textarea{width:100%}
+button{cursor:pointer}.pri{background:var(--ac);border-color:var(--ac);color:#1b211d;font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input{flex:1;min-width:200px;width:auto}
+#grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;text-align:left}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:20px;padding:1px 9px;margin:4px 4px 0 0;font-size:.82rem}
+.track{height:8px;background:var(--ln);border-radius:4px}.track i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.job{border-left:3px solid var(--ac);padding:0 0 10px 12px;overflow-wrap:anywhere}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:14px;width:min(600px,94vw);max-height:88vh;padding:20px}
+dialog::backdrop{background:#0008}
+label{display:block;margin-top:10px;font-weight:600}
+
+.hero{position:relative;background:linear-gradient(135deg,#0b3d2a,#146c47);color:#fff;border:0;padding:30px 18px 64px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(135deg,#f5b700 0 16px,#1b211d 16px 32px)}
+.hero h1{font-size:clamp(1.4rem,4.5vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.2}
+.hero span{color:#cfe8da}
+#stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-58px;margin-bottom:18px;position:relative}
+#stat div{background:var(--card);border-radius:14px;padding:12px;text-align:center;box-shadow:0 6px 18px #0002;color:var(--mut);font-size:.85rem}
+#stat b{display:block;font-size:1.7rem;color:var(--ok)}
+.bar input{border-radius:30px;padding:11px 18px}.bar button{border-radius:30px;padding:11px 20px}
+#grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:18px;border-top:6px solid var(--ac);box-shadow:0 3px 12px #0001;padding:20px 16px;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 12px 26px #0003}
+.card b{font-size:1.05rem}
+.foto{width:96px;height:96px;border:4px solid var(--ac);flex:none;font-size:2.2rem}
+.card .tag{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:transparent;color:var(--ok);font-weight:600}
+dialog{border-radius:20px;border-top:8px solid var(--ac)}
+dialog h2,dialog>div:not(.job){overflow-wrap:anywhere}
+h1 .pekerja{width:1.9em;height:1.9em;vertical-align:middle;margin-right:4px}
+.foto .pekerja{width:100%;height:100%}
+body.masuk{background:#146c47;min-height:100vh}#login{max-width:380px;margin:0 auto;text-align:center}#login .logo{width:120px;margin:24px auto 12px}#login .logo svg{width:100%;display:block}#login .judul{color:#fff;font-size:1.5rem;font-weight:800;line-height:1.25;margin-bottom:20px}#login .card{align-items:stretch;padding:24px}#login .card:hover{transform:none}#login button{margin-top:12px;width:100%}#google{display:flex;justify-content:center;min-height:44px}[hidden]{display:none!important}
+</style></head><body>
+<header class="hero"><div><h1><svg class="pekerja" viewBox="0 0 64 64" role="img" aria-label="Pekerja berwearpack dan helm merah"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M12 58V50q0-11 12-13h16q12 2 12 13v8q-9 6-20 6t-20-6z" fill="#d32f2f"/><path d="M25 37l7 8 7-8z" fill="#8e1b1b"/><path d="M32 45v19" stroke="#8e1b1b" stroke-width="2"/><path d="M13 53h13v3H13zm25 0h13v3H38z" fill="#e0e0e0"/><circle cx="32" cy="27" r="11" fill="#e8b48c"/><circle cx="28" cy="27" r="1.4" fill="#222"/><circle cx="36" cy="27" r="1.4" fill="#222"/><path d="M28 32q4 3 8 0" stroke="#222" stroke-width="1.5" fill="none"/><path d="M18 22q1-15 14-15t14 15z" fill="#e53935"/><rect x="15" y="20" width="34" height="4" rx="2" fill="#b71c1c"/><rect x="29" y="7" width="6" height="13" rx="2" fill="#b71c1c"/></svg> DATABASE SAFETY SADP 2 MANYAR</h1><span class="mut">Data anggota, riwayat pekerjaan, dan skill K3</span></div></header>
+<main>
+<section id="login" hidden>
+ <div class="logo"><svg class="pekerja" viewBox="0 0 64 64" role="img" aria-label="Pekerja berwearpack dan helm merah"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M12 58V50q0-11 12-13h16q12 2 12 13v8q-9 6-20 6t-20-6z" fill="#d32f2f"/><path d="M25 37l7 8 7-8z" fill="#8e1b1b"/><path d="M32 45v19" stroke="#8e1b1b" stroke-width="2"/><path d="M13 53h13v3H13zm25 0h13v3H38z" fill="#e0e0e0"/><circle cx="32" cy="27" r="11" fill="#e8b48c"/><circle cx="28" cy="27" r="1.4" fill="#222"/><circle cx="36" cy="27" r="1.4" fill="#222"/><path d="M28 32q4 3 8 0" stroke="#222" stroke-width="1.5" fill="none"/><path d="M18 22q1-15 14-15t14 15z" fill="#e53935"/><rect x="15" y="20" width="34" height="4" rx="2" fill="#b71c1c"/><rect x="29" y="7" width="6" height="13" rx="2" fill="#b71c1c"/></svg></div>
+ <div class="judul">DATABASE SAFETY<br>SADP 2 MANYAR</div>
+ <div class="card">
+ <div id="l1"><h2>Akses Anggota</h2><p class="mut">Gunakan akun Google Anda untuk memverifikasi identitas.</p>
+  <div id="google"></div></div>
+ <div id="l2" hidden><h2>Menunggu Persetujuan</h2><p class="mut">Akun <b id="email"></b> belum diverifikasi. Masukkan kode OTP dari admin.</p>
+  <label for="otp">Kode OTP</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="pri" id="cek">Masuk</button><button id="ulang">Kirim ulang kode</button><button id="ganti">Ganti akun</button></div>
+ <p id="lmsg" role="status"></p>
+</div></section>
+<section id="app" hidden>
+<div id="stat"></div>
+<div class="bar"><input id="q" type="search" placeholder="Cari nama, jabatan, area, atau skill"><button class="pri" id="add">+ Tambah anggota</button><button id="exp">Ekspor data</button><button id="imp">Impor data</button><button id="out">Keluar</button><input id="file" type="file" accept=".json" hidden></div>
+<p class="mut" id="info"></p>
+<p id="msg" role="status"></p>
+<div id="grid"></div>
+</section>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+const PEKERJA='<svg class="pekerja" viewBox="0 0 64 64" role="img" aria-label="Pekerja berwearpack dan helm merah"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M12 58V50q0-11 12-13h16q12 2 12 13v8q-9 6-20 6t-20-6z" fill="#d32f2f"/><path d="M25 37l7 8 7-8z" fill="#8e1b1b"/><path d="M32 45v19" stroke="#8e1b1b" stroke-width="2"/><path d="M13 53h13v3H13zm25 0h13v3H38z" fill="#e0e0e0"/><circle cx="32" cy="27" r="11" fill="#e8b48c"/><circle cx="28" cy="27" r="1.4" fill="#222"/><circle cx="36" cy="27" r="1.4" fill="#222"/><path d="M28 32q4 3 8 0" stroke="#222" stroke-width="1.5" fill="none"/><path d="M18 22q1-15 14-15t14 15z" fill="#e53935"/><rect x="15" y="20" width="34" height="4" rx="2" fill="#b71c1c"/><rect x="29" y="7" width="6" height="13" rx="2" fill="#b71c1c"/></svg>';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const simpanan={get:()=>{try{return localStorage.getItem('sadp2-token')}catch(e){return null}},set:t=>{try{t?localStorage.setItem('sadp2-token',t):localStorage.removeItem('sadp2-token')}catch(e){}}};
+// ===== ISI DUA BARIS INI =====
+const API_URL='TEMPEL_URL_EXEC_DI_SINI';
+const CLIENT_ID='TEMPEL_CLIENT_ID_DI_SINI';
+// =============================
+let tiket='';
+let token=simpanan.get(),data=[];
+// text/plain dan tanpa cookie: tidak terpengaruh banyaknya akun Google di browser
+async function server(fn,...args){
+ const r=await fetch(API_URL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn,args})});
+ const j=await r.json().catch(()=>{throw new Error('Server tidak menjawab dengan benar. Periksa API_URL dan deploy.')});
+ if(!j.ok)throw new Error(j.error);return j.data}
+const teks=e=>String(e&&e.message||e).replace(/^Error:\s*/,'');
+const pesan=t=>$('#msg').textContent=t;
+const dlg=$('#dlg');
+function layar(n){$('#app').hidden=n!=='app';$('#login').hidden=n==='app';document.querySelector('header').hidden=n!=='app';document.body.classList.toggle('masuk',n!=='app');$('#l1').hidden=n!=='google';$('#l2').hidden=n!=='otp'}
+function layarLogin(t){token=null;simpanan.set(null);data=[];dlg.close();layar('google');$('#lmsg').textContent=t||''}
+// panggil fungsi yang butuh login
+async function api(fn,...a){try{return await server(fn,token,...a)}catch(e){if(teks(e).includes('SESI_HABIS'))layarLogin('Sesi habis. Silakan masuk lagi.');throw e}}
+async function muat(){layar('app');pesan('Memuat data…');
+ try{data=await api('daftar');pesan('');draw()}catch(e){pesan('Gagal memuat: '+teks(e))}}
+
+async function dariGoogle(res){const t=$('#lmsg');t.textContent='Memeriksa akun…';
+ try{const h=await server('masukGoogle',res.credential);t.textContent='';
+  if(h.token){token=h.token;simpanan.set(token);muat()}
+  else{tiket=h.tiket;$('#email').textContent=h.email;$('#otp').value='';layar('otp');kirim(false)}}
+ catch(x){t.textContent=teks(x)}}
+function siapkanGoogle(){
+ if(!window.google){$('#lmsg').textContent='Tombol Google gagal dimuat. Muat ulang halaman.';return}
+ google.accounts.id.initialize({client_id:CLIENT_ID,callback:dariGoogle});
+ google.accounts.id.renderButton($('#google'),{theme:'outline',size:'large',text:'signin_with',width:280,locale:'id'})}
+async function kirim(ulang){const t=$('#lmsg'),b=$('#ulang');b.disabled=true;t.textContent='Mengirim kode…';
+ try{t.textContent=await server('mintaOtp',tiket,ulang)}catch(x){t.textContent=teks(x)}b.disabled=false}
+$('#cek').onclick=async e=>{const b=e.target,t=$('#lmsg');b.disabled=true;t.textContent='Memeriksa…';
+ try{token=await server('cekOtp',tiket,$('#otp').value);simpanan.set(token);t.textContent='';muat()}
+ catch(x){t.textContent=teks(x)}b.disabled=false};
+$('#ulang').onclick=()=>kirim(true);
+$('#ganti').onclick=()=>layarLogin('');
+$('#out').onclick=async()=>{const t=token;layarLogin('Anda sudah keluar.');try{await server('keluar',t)}catch(e){}};
+
+const rows=t=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>x.split('|').map(y=>y.trim()));
+const foto=m=>/^data:image\/jpeg;base64,/.test(m.foto)?`<img class="foto" alt="Foto ${esc(m.nama)}" src="${esc(m.foto)}">`:`<div class="foto">${PEKERJA}</div>`;
+function draw(){
+ const q=$('#q').value.toLowerCase();
+ const list=data.map((m,i)=>[m,i]).filter(([m])=>[m.nama,m.jab,m.area,m.skill].join(' ').toLowerCase().includes(q));
+ $('#stat').innerHTML=[[data.length,'Anggota'],[new Set(data.flatMap(m=>rows(m.skill).map(x=>x[0].toLowerCase()))).size,'Jenis skill'],[data.filter(m=>m.adaCv).length,'CV terunggah']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('#info').textContent=list.length+' dari '+data.length+' anggota';
+ $('#grid').innerHTML=list.map(([m,i])=>`<button class="card" data-i="${i}">${foto(m)}<b>${esc(m.nama)}</b><br>${esc(m.jab)}<br><span class="mut">${esc(m.area)}</span><br>${rows(m.skill).map(s=>`<span class="tag">${esc(s[0])}</span>`).join('')}</button>`).join('')||'<p>Tidak ada anggota yang cocok.</p>';
+}
+const unduh=(nama,blob)=>{const u=URL.createObjectURL(blob),x=document.createElement('a');x.href=u;x.download=nama;document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]||'');f.onerror=no;f.readAsDataURL(b)});
+const blob=(isi,tipe)=>new Blob([Uint8Array.from(atob(isi),c=>c.charCodeAt(0))],{type:tipe});
+const kecil=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const z=Math.min(im.width,im.height),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,240,240);g.drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,240,240);URL.revokeObjectURL(u);let q=.8,h=c.toDataURL('image/jpeg',q);while(h.length>49000&&q>.3){q-=.1;h=c.toDataURL('image/jpeg',q)}ok(h)};im.onerror=no;im.src=u});
+
+function show(i){
+ const m=data[i];
+ dlg.innerHTML=`${foto(m)}<h2>${esc(m.nama)}</h2><div>${esc(m.jab)} · ${esc(m.area)}</div><div class="mut">${esc(m.kontak)}</div>
+ <h3>Riwayat pekerjaan</h3>${rows(m.riw).map(r=>`<div class="job"><b>${esc(r[1]||r[0])}</b><br><span class="mut">${esc(r[0])} · ${esc(r[2])}</span><br>${esc(r.slice(3).join(' | '))}</div>`).join('')||'<p class="mut">Belum diisi.</p>'}
+ <h3>Skill</h3>${rows(m.skill).map(s=>{const n=Math.min(5,Math.max(0,parseInt(s[1])||0));return `<div>${esc(s[0])} <span class="mut">${n?n+'/5':''}</span><div class="track"><i style="width:${n*20}%"></i></div></div>`}).join('')||'<p class="mut">Belum diisi.</p>'}
+ <h3>CV</h3>${m.adaCv?`<div>${esc(m.cvNama)}</div><button id="cv">Unduh CV</button> <small id="cvmsg" class="mut"></small>`:'<p class="mut">Belum ada CV.</p>'}
+ <p><button class="pri" id="ed">Ubah</button> <button id="del" style="color:var(--bad)">Hapus</button> <button id="x">Tutup</button></p><p id="err" style="color:var(--bad)"></p>`;
+ $('#x').onclick=()=>dlg.close();
+ if(m.adaCv)$('#cv').onclick=async()=>{const t=$('#cvmsg');t.textContent='Mengunduh…';try{const f=await api('unduhCv',m.id);unduh(f.nama,blob(f.isi,f.tipe));t.textContent=''}catch(e){t.textContent=teks(e)}};
+ $('#ed').onclick=()=>form(i);
+ $('#del').onclick=async e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Klik lagi untuk menghapus';return}b.disabled=true;
+  try{await api('hapus',m.id);data=data.filter(x=>x.id!==m.id);dlg.close();draw()}catch(x){const t=$('#err');if(t)t.textContent=teks(x);b.disabled=false}};
+ if(!dlg.open)dlg.showModal();
+}
+function form(i){
+ const m=data[i]||{};
+ const f=(k,l,area,hint='')=>`<label for="f-${k}">${l}</label>${hint&&`<small class="mut">${hint}</small>`}${area?`<textarea id="f-${k}" rows="4">${esc(m[k])}</textarea>`:`<input id="f-${k}" value="${esc(m[k])}">`}`;
+ dlg.innerHTML=`<h2>${i<0?'Tambah':'Ubah'} anggota</h2>${f('nama','Nama')}${f('jab','Jabatan')}${f('area','Area kerja')}${f('kontak','Kontak')}
+ ${f('riw','Riwayat pekerjaan',1,'Satu baris per pekerjaan: Periode | Jabatan | Perusahaan | Uraian')}
+ ${f('skill','Skill',1,'Satu baris per skill: Nama skill | Level 1-5')}
+ <label for="f-foto">Foto</label><input id="f-foto" type="file" accept="image/*">
+ <label for="f-cv">CV (PDF atau Word, maks. 10 MB)</label>${m.cvNama?`<small class="mut">Saat ini: ${esc(m.cvNama)}. Pilih file baru untuk mengganti.</small>`:''}<input id="f-cv" type="file" accept=".pdf,.doc,.docx">
+ <p id="err" style="color:var(--bad)"></p><button class="pri" id="ok">Simpan</button> <button id="x">Batal</button>`;
+ $('#x').onclick=()=>i<0?dlg.close():show(i);
+ $('#ok').onclick=async()=>{const n={id:m.id||''};['nama','jab','area','kontak','riw','skill'].forEach(k=>n[k]=$('#f-'+k).value.trim());
+  const err=$('#err'),btn=$('#ok'),p=$('#f-foto').files[0],c=$('#f-cv').files[0];
+  if(!n.nama){err.textContent='Nama wajib diisi.';return}
+  if(c&&(!/\.(pdf|docx?)$/i.test(c.name)||c.size>10485760)){err.textContent='CV harus PDF atau Word, maksimal 10 MB.';return}
+  btn.disabled=true;btn.textContent='Menyimpan…';
+  try{if(p)n.foto=await kecil(p);
+   const hasil=await api('simpan',n,c?{nama:c.name,tipe:c.type,isi:await b64(c)}:null);
+   const j=data.findIndex(x=>x.id===hasil.id);if(j<0)i=data.push(hasil)-1;else{data[j]=hasil;i=j}
+   draw();show(i)}
+  catch(e){err.textContent='Gagal menyimpan: '+teks(e);btn.disabled=false;btn.textContent='Simpan'}};
+ if(!dlg.open)dlg.showModal();
+}
+$('#grid').onclick=e=>{const c=e.target.closest('[data-i]');if(c)show(+c.dataset.i)};
+$('#add').onclick=()=>form(-1);
+$('#q').oninput=draw;
+
+// Format backup sama dengan versi offline, jadi file lamanya bisa diimpor.
+$('#exp').onclick=async()=>{try{const out=[];
+ for(const [i,m] of data.entries()){pesan('Menyiapkan backup '+(i+1)+'/'+data.length+'…');const {id,adaCv,...n}=m;
+  if(adaCv){const f=await api('unduhCv',id);n.cvData='data:'+f.tipe+';base64,'+f.isi}out.push(n)}
+ const d=new Date(),tgl=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+ unduh('backup-safety-sadp2-'+tgl+'.json',new Blob([JSON.stringify({app:'safety-sadp2',anggota:out})],{type:'application/json'}));
+ pesan('Backup dibuat: '+out.length+' anggota.')}catch(e){pesan('Ekspor gagal: '+teks(e))}};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let list;
+ try{const j=JSON.parse(await f.text());if(j.app!=='safety-sadp2'||!j.anggota.every(m=>m&&typeof m.nama==='string'))throw 0;list=j.anggota}catch(x){pesan('File bukan backup aplikasi ini.');return}
+ // Impor hanya MENAMBAH. Nama yang sudah ada dilewati, data lama tidak dihapus.
+ const ada=new Set(data.map(m=>m.nama.toLowerCase()));let masuk=0,lewat=0,gagal=[];
+ $('#imp').disabled=true;
+ for(const [i,m] of list.entries()){
+  if(ada.has(m.nama.trim().toLowerCase())){lewat++;continue}
+  pesan('Mengimpor '+(i+1)+'/'+list.length+'…');
+  const {cvData,cvKey,id,...n}=m;let cv=null;
+  if(cvData){const [h,isi]=cvData.split(',');cv={nama:m.cvNama||'cv.pdf',tipe:h.slice(5).split(';')[0],isi}}
+  try{data.push(await api('simpan',n,cv));ada.add(m.nama.trim().toLowerCase());masuk++}
+  catch(x){if(!token)break;gagal.push(m.nama)}
+ }
+ $('#imp').disabled=false;draw();
+ pesan('Impor selesai: '+masuk+' ditambahkan, '+lewat+' dilewati'+(gagal.length?', gagal: '+gagal.join(', '):'')+'.')};
+addEventListener('load',siapkanGoogle);
+token?muat():layarLogin('');
+</script></body></html>
